@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
- <url>
-  <loc>https://nextgencreatives.net.za/</loc>
-</url>
-
 <url>
-  <loc>https://nextgencreatives.net.za/index.html</loc>
+  <loc>https://nextgencreatives.net.za/</loc>
 </url>
 
 <url>
@@ -22,11 +18,11 @@
 </url>
 
 <url>
-  <loc>https://nextgencreatives.net.za/Website%20Management.html</loc>
+  <loc>https://nextgencreatives.net.za/Client%20Stories.html</loc>
 </url>
 
 <url>
-  <loc>https://nextgencreatives.net.za/Performance%20Reports.html</loc>
+  <loc>https://nextgencreatives.net.za/Website%20Management.html</loc>
 </url>
 
 <url>

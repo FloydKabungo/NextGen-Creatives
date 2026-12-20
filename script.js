@@ -1,3 +1,39 @@
+const googleReviewLinks = {
+    submission: "https://g.page/r/Cfw8M1-UdV2HEBM/review",
+    publicProfile: ""
+};
+
+document.querySelectorAll("a[data-google-review]").forEach(function(link) {
+    const url = googleReviewLinks[link.dataset.googleReview];
+    if (url) {
+        link.href = url;
+        link.hidden = false;
+    }
+});
+
+// Add client-approved entries with quote, name, and approved: true.
+const clientTestimonials = [];
+
+document.querySelectorAll("[data-testimonials]").forEach(function(section) {
+    const list = section.querySelector("[data-testimonials-list]");
+    const template = section.querySelector("[data-testimonial-card]");
+    const approvedTestimonials = clientTestimonials.filter(function(testimonial) {
+        return testimonial?.approved === true &&
+            typeof testimonial.quote === "string" && testimonial.quote.trim() &&
+            typeof testimonial.name === "string" && testimonial.name.trim();
+    });
+
+    if (!approvedTestimonials.length) return;
+
+    approvedTestimonials.forEach(function(testimonial) {
+        const card = template.content.cloneNode(true);
+        card.querySelector("[data-testimonial-quote]").textContent = testimonial.quote.trim();
+        card.querySelector("[data-testimonial-name]").textContent = testimonial.name.trim();
+        list.append(card);
+    });
+    section.hidden = false;
+});
+
 document.addEventListener("click", function(event) {
     const link = event.target.closest("a");
     if (!link) return;

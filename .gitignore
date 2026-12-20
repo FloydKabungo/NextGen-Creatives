@@ -1,0 +1,15 @@
+# Confidential business records belong in private storage.
+/AGREEMENT/
+/Confidential/
+/Private/
+/PORTFOLIO/CV_page.jpg
+*[Pp][Aa][Rr][Tt][Nn][Ee][Rr][Ss][Hh][Ii][Pp]*[Aa][Gg][Rr][Ee][Ee][Mm][Ee][Nn][Tt]*.[Pp][Dd][Ff]
+
+# Local secrets and private key stores.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
