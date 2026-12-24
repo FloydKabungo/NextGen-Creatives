@@ -8393,3 +8393,94 @@ a[data-google-review][hidden] { display: none !important; }
     .portfolio-page .project-card:not(:first-child) .graphic-visual { height: 300px; }
     .about-page .team-portfolio-link { font-size: 13px; }
 }
+
+
+/* Upcoming software projects */
+.upcoming-project-visual {
+    position: relative;
+    isolation: isolate;
+}
+.upcoming-project-visual .coming-soon-badge {
+    position: absolute;
+    z-index: 3;
+    top: 13px;
+    left: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    color: white;
+    background: #172033;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(17, 25, 44, 0.2);
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+.upcoming-project-visual .coming-soon-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #ffc85c;
+    border-radius: 50%;
+}
+.home-page .vantrelio-project-visual,
+.portfolio-page .vantrelio-project-visual {
+    display: grid;
+    place-items: center;
+    padding: 42px 12px 12px;
+    color: #160d2b;
+    background: radial-gradient(ellipse at 77% 15%, #e5d0ff, transparent 66%), #f6f0ff;
+}
+.vantrelio-project-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    text-align: center;
+}
+.home-page .vantrelio-project-brand img,
+.portfolio-page .vantrelio-project-brand img {
+    width: clamp(44px, 6vw, 78px);
+    height: auto;
+    max-height: 76px;
+    object-fit: contain;
+}
+.vantrelio-project-brand strong {
+    font-size: clamp(23px, 3vw, 38px);
+    line-height: 1;
+    font-weight: 900;
+}
+.vantrelio-project-brand small {
+    color: #6632a3;
+    font-size: clamp(10px, 1.3vw, 15px);
+    font-weight: 700;
+}
+.home-page .kia-project-visual img,
+.portfolio-page .kia-project-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.portfolio-page .project-tag.tag-app { background: #2457e8; }
+.portfolio-page .upcoming-project-note {
+    margin-top: auto;
+    color: #46516c;
+    font-size: 13px;
+    font-weight: 700;
+}
+.portfolio-page .upcoming-project-card { scroll-margin-top: 110px; }
+@media (max-width: 800px) {
+    .portfolio-page .upcoming-project-card { margin-top: 0 !important; }
+    .portfolio-page .upcoming-project-card .project-visual,
+    .home-page .upcoming-project-card .home-work-media { height: 190px; }
+}
+@media (max-width: 600px) {
+    .portfolio-page .upcoming-project-card .project-visual,
+    .home-page .upcoming-project-card .home-work-media { height: 220px; }
+}
