@@ -200,9 +200,9 @@ if (contactForm) {
             const hash = window.location.hash;
             if (hash === '#graphic-design') {
                 selectFilter('graphic-design');
-            } else if (hash === '#vantrelio' || hash === '#kia-learning-portal') {
+            } else if (hash === '#vantrelio' || hash === '#neurobotics-learning-portal' || hash === '#kia-learning-portal') {
                 selectFilter('apps-portals');
-                const target = document.getElementById(hash.slice(1));
+                const target = document.getElementById(hash === '#kia-learning-portal' ? 'neurobotics-learning-portal' : hash.slice(1));
                 if (target) requestAnimationFrame(function () {
                     target.scrollIntoView({ block: 'start' });
                 });

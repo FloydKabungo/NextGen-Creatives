@@ -8459,8 +8459,8 @@ a[data-google-review][hidden] { display: none !important; }
     font-size: clamp(10px, 1.3vw, 15px);
     font-weight: 700;
 }
-.home-page .kia-project-visual img,
-.portfolio-page .kia-project-visual img {
+.home-page .neurobotics-project-visual img,
+.portfolio-page .neurobotics-project-visual img {
     display: block;
     width: 100%;
     height: 100%;
