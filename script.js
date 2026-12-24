@@ -159,33 +159,61 @@ if (contactForm) {
 
     const filterButtons = document.querySelectorAll('.portfolio-page .portfolio-filter');
     const projectCards = document.querySelectorAll('.portfolio-page .project-card');
+    const portfolioGrid = document.querySelector('.portfolio-page .portfolio-grid');
+    const caseSection = document.querySelector('.portfolio-page .portfolio-case-studies');
+    const caseCards = document.querySelectorAll('.portfolio-page .portfolio-case');
 
     if (filterButtons.length && projectCards.length) {
+        function matchesCategory(card, category) {
+            return card.dataset.category.split(/\s+/).includes(category);
+        }
+
+        function selectFilter(category) {
+            filterButtons.forEach(function (button) {
+                const active = button.dataset.filter === category;
+                button.classList.toggle('active', active);
+                button.setAttribute('aria-pressed', String(active));
+            });
+
+            projectCards.forEach(function (card) {
+                card.classList.toggle('is-hidden', !matchesCategory(card, category));
+            });
+
+            if (portfolioGrid) portfolioGrid.dataset.activeCategory = category;
+
+            let visibleCases = 0;
+            caseCards.forEach(function (card) {
+                const matches = matchesCategory(card, category);
+                card.hidden = !matches;
+                if (matches) visibleCases++;
+            });
+            if (caseSection) caseSection.hidden = visibleCases === 0;
+        }
+
         filterButtons.forEach(function (button) {
             button.addEventListener('click', function () {
-                const selectedFilter = button.dataset.filter;
-
-                filterButtons.forEach(function (item) {
-                    item.classList.remove('active');
-                    item.setAttribute('aria-pressed', 'false');
-                });
-
-                button.classList.add('active');
-                button.setAttribute('aria-pressed', 'true');
-
-                projectCards.forEach(function (card) {
-                    const matches = selectedFilter === 'all' || card.dataset.category.split(/\s+/).includes(selectedFilter);
-                    card.classList.toggle('is-hidden', !matches);
-                });
+                selectFilter(button.dataset.filter);
             });
         });
 
-        filterButtons.forEach(function (button) {
-            button.setAttribute('aria-pressed', String(button.classList.contains('active')));
-        });
-        if (window.location.hash === '#graphic-design') {
-            const graphicFilter = document.querySelector('[data-filter="graphic-design"]');
-            if (graphicFilter) graphicFilter.click();
+        function selectFromLocation(initial) {
+            const hash = window.location.hash;
+            if (hash === '#graphic-design') {
+                selectFilter('graphic-design');
+            } else if (hash === '#vantrelio' || hash === '#kia-learning-portal') {
+                selectFilter('apps-portals');
+                const target = document.getElementById(hash.slice(1));
+                if (target) requestAnimationFrame(function () {
+                    target.scrollIntoView({ block: 'start' });
+                });
+            } else if (initial) {
+                selectFilter('websites');
+            }
         }
+
+        selectFromLocation(true);
+        window.addEventListener('hashchange', function () {
+            selectFromLocation(false);
+        });
     }
 })();

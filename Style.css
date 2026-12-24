@@ -8521,3 +8521,84 @@ a[data-google-review][hidden] { display: none !important; }
         grid-template-columns: 1fr;
     }
 }
+
+/* Portfolio categories and selected project breakdowns */
+.portfolio-page .portfolio-grid[data-active-category="websites"],
+.portfolio-page .portfolio-grid[data-active-category="apps-portals"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.portfolio-page .portfolio-case-studies {
+    margin-top: 64px;
+}
+.portfolio-page .portfolio-case-studies[hidden],
+.portfolio-page .portfolio-case[hidden] {
+    display: none;
+}
+.portfolio-page .portfolio-case-studies > h2 {
+    margin: 0 0 10px;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+}
+.portfolio-page .portfolio-case-studies > p {
+    margin: 0 0 24px;
+    color: var(--portfolio-muted);
+    font-size: 17px;
+    line-height: 1.6;
+}
+.portfolio-page .portfolio-case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+.portfolio-page .portfolio-case {
+    min-width: 0;
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--portfolio-line);
+    border-radius: 20px;
+    background: var(--portfolio-card);
+    box-shadow: 0 14px 35px rgba(24, 43, 84, 0.06);
+}
+.portfolio-page .portfolio-case-heading span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--portfolio-blue-dark);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.portfolio-page .portfolio-case-heading h3 {
+    margin: 0 0 22px;
+    color: var(--portfolio-ink);
+    font-size: clamp(22px, 2.5vw, 28px);
+    line-height: 1.2;
+}
+.portfolio-page .portfolio-case dt {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--portfolio-line);
+    color: var(--portfolio-ink);
+    font-size: 15px;
+    font-weight: 800;
+}
+.portfolio-page .portfolio-case dd {
+    margin: 8px 0 0;
+    color: var(--portfolio-muted);
+    font-size: 16px;
+    line-height: 1.65;
+}
+@media (max-width: 700px) {
+    .portfolio-page .portfolio-grid[data-active-category="websites"],
+    .portfolio-page .portfolio-grid[data-active-category="apps-portals"],
+    .portfolio-page .portfolio-case-grid {
+        grid-template-columns: 1fr;
+    }
+    .portfolio-page .portfolio-grid[data-active-category="websites"] .project-card .project-visual,
+    .portfolio-page .portfolio-grid[data-active-category="apps-portals"] .project-card .project-visual {
+        height: 220px;
+    }
+    .portfolio-page .portfolio-case-studies { margin-top: 40px; }
+}
