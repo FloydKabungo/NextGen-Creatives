@@ -8484,3 +8484,40 @@ a[data-google-review][hidden] { display: none !important; }
     .portfolio-page .upcoming-project-card .project-visual,
     .home-page .upcoming-project-card .home-work-media { height: 220px; }
 }
+
+/* Four website development packages, preserving existing card styling. */
+.services-page .website-packages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+}
+.services-page .website-packages .package-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.services-page .website-packages .package-card strong {
+    margin-top: auto;
+}
+.services-page .website-package-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    text-align: center;
+    color: var(--services-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+@media (max-width: 1050px) {
+    .services-page .website-packages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .services-page .website-packages .package-card:nth-of-type(2),
+    .services-page .website-packages .package-card:last-of-type {
+        grid-column: auto;
+        margin-top: 0;
+    }
+}
+@media (max-width: 600px) {
+    .services-page .website-packages {
+        grid-template-columns: 1fr;
+    }
+}
