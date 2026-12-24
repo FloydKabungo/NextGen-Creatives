@@ -174,7 +174,7 @@ if (contactForm) {
                 button.setAttribute('aria-pressed', 'true');
 
                 projectCards.forEach(function (card) {
-                    const matches = selectedFilter === 'all' || card.dataset.category === selectedFilter;
+                    const matches = selectedFilter === 'all' || card.dataset.category.split(/\s+/).includes(selectedFilter);
                     card.classList.toggle('is-hidden', !matches);
                 });
             });
